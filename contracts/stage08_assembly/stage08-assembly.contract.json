@@ -1,0 +1,25 @@
+{
+  "stageId": "stage08",
+  "stageName": "assembly",
+  "version": "0.1.0",
+  "purpose": "Assemble clips and audio assets into a rough cut and release candidate package.",
+  "inputContract": {
+    "sources": [
+      "artifacts/stage07/stage07_handoff.json",
+      "runtime.public"
+    ]
+  },
+  "outputContract": {
+    "primaryArtifact": "artifacts/stage08/assembly_manifest.json",
+    "handoffArtifact": "artifacts/stage08/stage08_handoff.json"
+  },
+  "runtimeStatusPath": "runtime/stages/stage08/status.json",
+  "allowedDependencies": [
+    "stage07.public.handoff",
+    "runtime.public"
+  ],
+  "forbiddenDependencies": [
+    "scattered.asset_directory_scans",
+    "legacy.hidden_rebuild_logic"
+  ]
+}

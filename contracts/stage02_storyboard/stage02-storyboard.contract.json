@@ -1,0 +1,25 @@
+{
+  "stageId": "stage02",
+  "stageName": "storyboard",
+  "version": "0.1.0",
+  "purpose": "Generate a structured storyboard package from the public script handoff.",
+  "inputContract": {
+    "sources": [
+      "artifacts/stage01/stage01_handoff.json",
+      "runtime.public"
+    ]
+  },
+  "outputContract": {
+    "primaryArtifact": "artifacts/stage02/storyboard_package.json",
+    "handoffArtifact": "artifacts/stage02/stage02_handoff.json"
+  },
+  "runtimeStatusPath": "runtime/stages/stage02/status.json",
+  "allowedDependencies": [
+    "stage01.public.handoff",
+    "runtime.public"
+  ],
+  "forbiddenDependencies": [
+    "stage00.private.files",
+    "legacy.script_plus_brief_scans"
+  ]
+}

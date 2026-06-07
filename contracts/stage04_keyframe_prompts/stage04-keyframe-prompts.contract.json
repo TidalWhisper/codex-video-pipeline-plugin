@@ -1,0 +1,25 @@
+{
+  "stageId": "stage04",
+  "stageName": "keyframe_prompts",
+  "version": "0.1.0",
+  "purpose": "Generate shot-level keyframe prompts and image requirements from character handoff.",
+  "inputContract": {
+    "sources": [
+      "artifacts/stage03/stage03_handoff.json",
+      "runtime.public"
+    ]
+  },
+  "outputContract": {
+    "primaryArtifact": "artifacts/stage04/keyframe_prompt_package.json",
+    "handoffArtifact": "artifacts/stage04/stage04_handoff.json"
+  },
+  "runtimeStatusPath": "runtime/stages/stage04/status.json",
+  "allowedDependencies": [
+    "stage03.public.handoff",
+    "runtime.public"
+  ],
+  "forbiddenDependencies": [
+    "stage02.private.story_units",
+    "legacy.prompt_builder_cross_reads"
+  ]
+}

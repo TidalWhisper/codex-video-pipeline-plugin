@@ -1,0 +1,25 @@
+{
+  "stageId": "stage09",
+  "stageName": "delivery",
+  "version": "0.1.0",
+  "purpose": "Run final QA, package delivery artifacts, and publish the final project output manifest.",
+  "inputContract": {
+    "sources": [
+      "artifacts/stage08/stage08_handoff.json",
+      "runtime.public"
+    ]
+  },
+  "outputContract": {
+    "primaryArtifact": "artifacts/stage09/delivery_package_manifest.json",
+    "handoffArtifact": "artifacts/stage09/stage09_handoff.json"
+  },
+  "runtimeStatusPath": "runtime/stages/stage09/status.json",
+  "allowedDependencies": [
+    "stage08.public.handoff",
+    "runtime.public"
+  ],
+  "forbiddenDependencies": [
+    "creator.view_state",
+    "legacy.qa_status_shortcuts"
+  ]
+}

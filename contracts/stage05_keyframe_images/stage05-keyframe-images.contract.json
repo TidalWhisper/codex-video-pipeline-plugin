@@ -1,0 +1,26 @@
+{
+  "stageId": "stage05",
+  "stageName": "keyframe_images",
+  "version": "0.1.0",
+  "purpose": "Generate reference images for approved keyframe prompts and package the results for clip generation.",
+  "inputContract": {
+    "sources": [
+      "artifacts/stage04/stage04_handoff.json",
+      "runtime.public"
+    ]
+  },
+  "outputContract": {
+    "primaryArtifact": "artifacts/stage05/keyframe_image_manifest.json",
+    "handoffArtifact": "artifacts/stage05/stage05_handoff.json"
+  },
+  "runtimeStatusPath": "runtime/stages/stage05/status.json",
+  "allowedDependencies": [
+    "stage04.public.handoff",
+    "runtime.public",
+    "provider.normalized_results"
+  ],
+  "forbiddenDependencies": [
+    "stage03.private.character_files",
+    "legacy.reference_status_side_channels"
+  ]
+}

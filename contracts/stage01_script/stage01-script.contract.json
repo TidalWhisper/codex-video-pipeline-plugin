@@ -1,0 +1,25 @@
+{
+  "stageId": "stage01",
+  "stageName": "script",
+  "version": "0.1.0",
+  "purpose": "Generate a structured video script from the locked brief provided by Stage00.",
+  "inputContract": {
+    "sources": [
+      "artifacts/stage00/stage00_handoff.json",
+      "runtime.public"
+    ]
+  },
+  "outputContract": {
+    "primaryArtifact": "artifacts/stage01/script_package.json",
+    "handoffArtifact": "artifacts/stage01/stage01_handoff.json"
+  },
+  "runtimeStatusPath": "runtime/stages/stage01/status.json",
+  "allowedDependencies": [
+    "stage00.public.handoff",
+    "runtime.public"
+  ],
+  "forbiddenDependencies": [
+    "stage00.private.process_files",
+    "legacy.multi_source.prompt_reads"
+  ]
+}

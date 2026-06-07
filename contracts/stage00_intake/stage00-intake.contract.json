@@ -1,0 +1,25 @@
+{
+  "stageId": "stage00",
+  "stageName": "intake",
+  "version": "0.1.0",
+  "purpose": "Collect intake answers, normalize them into a locked brief, and prepare the project for scripted generation.",
+  "inputContract": {
+    "sources": [
+      "user_intake_turns",
+      "intake_question_set",
+      "runtime_resume_context"
+    ]
+  },
+  "outputContract": {
+    "primaryArtifact": "artifacts/stage00/project_brief.locked.json",
+    "handoffArtifact": "artifacts/stage00/stage00_handoff.json"
+  },
+  "runtimeStatusPath": "runtime/stages/stage00/status.json",
+  "allowedDependencies": [
+    "runtime.public"
+  ],
+  "forbiddenDependencies": [
+    "future.stage.files",
+    "creator.rendered.views"
+  ]
+}

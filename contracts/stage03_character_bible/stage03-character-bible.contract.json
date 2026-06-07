@@ -1,0 +1,25 @@
+{
+  "stageId": "stage03",
+  "stageName": "character_bible",
+  "version": "0.1.0",
+  "purpose": "Generate character definitions, appearance rules, and role constraints from storyboard handoff.",
+  "inputContract": {
+    "sources": [
+      "artifacts/stage02/stage02_handoff.json",
+      "runtime.public"
+    ]
+  },
+  "outputContract": {
+    "primaryArtifact": "artifacts/stage03/character_bible.json",
+    "handoffArtifact": "artifacts/stage03/stage03_handoff.json"
+  },
+  "runtimeStatusPath": "runtime/stages/stage03/status.json",
+  "allowedDependencies": [
+    "stage02.public.handoff",
+    "runtime.public"
+  ],
+  "forbiddenDependencies": [
+    "stage01.private.files",
+    "legacy.cross_stage_semantic_rebuild"
+  ]
+}

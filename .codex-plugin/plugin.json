@@ -1,0 +1,33 @@
+{
+  "name": "codex-video-pipeline-plugin",
+  "version": "0.1.0",
+  "description": "Clean modular Stage00-Stage09 video pipeline plugin rebuilt from contracts first.",
+  "author": {
+    "name": "Local Codex Workflow"
+  },
+  "license": "MIT",
+  "keywords": [
+    "codex-plugin",
+    "pipeline-v2",
+    "stage-contracts",
+    "video-pipeline",
+    "orchestrator",
+    "creator-workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Video Pipeline",
+    "shortDescription": "Clean Stage00-Stage09 video pipeline rebuilt around stage contracts and modular boundaries.",
+    "longDescription": "A clean rebuild of the video pipeline that separates stage contracts, orchestration, runtime state, provider execution, and stage folders so each stage can evolve without dragging hidden upstream and downstream coupling.",
+    "developerName": "Local Codex Workflow",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Shell"
+    ],
+    "defaultPrompt": [
+      "Use this plugin only through the new modular architecture. Respect the per-stage contracts under contracts/stageXX_*/ , keep runtime state orchestration-only, and do not reintroduce cross-stage private reads or old wrapper-era coupling."
+    ]
+  }
+}

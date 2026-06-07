@@ -1,0 +1,27 @@
+{
+  "stageId": "stage07",
+  "stageName": "audio",
+  "version": "0.1.0",
+  "purpose": "Generate voice, sound effects, and music assets from the clip handoff.",
+  "inputContract": {
+    "sources": [
+      "artifacts/stage06/stage06_handoff.json",
+      "runtime.public"
+    ]
+  },
+  "outputContract": {
+    "primaryArtifact": "artifacts/stage07/audio_manifest.json",
+    "handoffArtifact": "artifacts/stage07/stage07_handoff.json"
+  },
+  "runtimeStatusPath": "runtime/stages/stage07/status.json",
+  "allowedDependencies": [
+    "stage06.public.handoff",
+    "runtime.public",
+    "provider.normalized_results"
+  ],
+  "forbiddenDependencies": [
+    "stage01.private.script_files",
+    "stage02.private.storyboard_files",
+    "legacy.audio_builder_multi_stage_scans"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "stageId": "stage06",
+  "stageName": "video_clips",
+  "version": "0.1.0",
+  "purpose": "Generate video clips from the approved keyframe image handoff.",
+  "inputContract": {
+    "sources": [
+      "artifacts/stage05/stage05_handoff.json",
+      "runtime.public"
+    ]
+  },
+  "outputContract": {
+    "primaryArtifact": "artifacts/stage06/clip_manifest.json",
+    "handoffArtifact": "artifacts/stage06/stage06_handoff.json"
+  },
+  "runtimeStatusPath": "runtime/stages/stage06/status.json",
+  "allowedDependencies": [
+    "stage05.public.handoff",
+    "runtime.public",
+    "provider.normalized_results"
+  ],
+  "forbiddenDependencies": [
+    "stage04.private.prompt_files",
+    "legacy.clip_builder_back_reads"
+  ]
+}
